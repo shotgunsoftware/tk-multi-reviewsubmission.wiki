@@ -1,9 +1,6 @@
-This app creates quicktimes inside of Nuke. It is meant to be more of a sample app than a 
-production ready app, and we encourage you to fork it in order to adjust it to suit your needs!
+This app creates quicktimes from image sequences and submits them as Versions to Shotgun in order to facilitate review. The generated quicktimes will have slates and burnins. Things such as font, logo position, movie compression options and burnin / slate information are currently hard coded and as such you are encouraged to fork the app and adjust to your tastes.
 
-This app does not have a user interface, but is instead meant to be called from inside other
-apps, typically the Nuke publish app. It will generate quicktimes with slates and burnins, all
-inside Nuke, and uses the following example format:
+Here are a the current default formats for slate and burnin:
 
 <center>
 ![Main Menu](images/quicktime_slate.png) 
@@ -13,37 +10,45 @@ inside Nuke, and uses the following example format:
 ![Main Menu](images/quicktime_burnin.png) 
 </center>
 
-# Setting up this App
+This app does not have a user interface, but is instead meant to be called from inside other
+apps like the multi-publish app. 
 
-Since the app does not have a user interface, you can only access it from the Core API.
-You would typically do something like this:
+# App Integrations
+
+The Review Submission app is currently integrated in the following apps:
+
+### Multi-Publish / tk-nuke engine
+
+Choosing to publish your renders will submit them as a version to Shotgun if you have this app configured.
+
+
+# Using the App in Your Own Applications
+
+Should you want to leverage this app from within your own apps or hooks here is a quick rundown of the simple way to go about it.
+
+- Get the tk-multi-reviewsubmission app from the current engine.
+- If the app is available, call the *render_and_submit* method.
 
 ```python
-import tank
-curr_engine = tank.platform.current_engine()
-app = curr_engine.apps["tk-nuke-makequicktime"]
-
-# ensure everything is reset
-app.reset()
-
-# tell quicktime app where to read the frames from
-app.set_up_input("/path/to/input/frames.#.exr")
-
-# add one or more outputs. Each output has a profile which 
-# needs to be defined in the config for this app
-app.add_quicktime_output("half_res", "/path/to/half_res.mov")
-app.add_quicktime_output("full_res", "/path/to/full_res.mov")
-
-# and finally kick off the render - this will be a blocking call
-app.render()
-
-# get quicktime frames
-first = app.get_first_frame()
-last = app.get_last_frame()
+review_submission_app = tank.platform.current_engine().apps.get("tk-multi-reviewsubmission")
+if review_submission_app:
+    review_submission_app.render_and_submit(
+        template,
+        fields,
+        first_frame,
+        last_frame,
+        sg_publishes,
+        sg_task,
+        description
+    )
 ```
 
-Typically, the code is executed inside a hook inside another app, for example
-as a post-publish hook. 
+The arguments are as follows:
 
-
- 
+* _template_: A template that defines where the files to publish are located
+* _fields_: Fields that will be used to fill out the template
+* _first_frame_: The first frame of the image sequence to process
+* _last_frame_: The last frame of the image sequence to process
+* _sg_publishes_: A list of Shotgun Published File objects to link the version to (optional).
+* _sg_task_: A Shotgun Task object to link the version to (optional).
+* _description_: Text to add to the Version's description (optional).

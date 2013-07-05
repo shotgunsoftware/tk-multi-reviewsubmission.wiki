@@ -13,7 +13,7 @@ Here are a the current default formats for slate and burnin:
 This app does not have a user interface, but is instead meant to be called from inside other
 apps like the multi-publish app. 
 
-# App Integrations
+## App Integrations
 
 The Review Submission app is currently integrated in the following apps:
 
@@ -25,7 +25,7 @@ Choosing to publish your renders will submit them as a version to Shotgun if you
 ![Main Menu](images/tk-nuke_multi-publish.png) 
 </center>
 
-# Using the App in Your Own Applications
+## Using the App in Your Own Applications
 
 Should you want to leverage this app from within your own apps or hooks here is a quick rundown of the simple way to go about it.
 

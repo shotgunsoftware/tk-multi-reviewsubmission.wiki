@@ -21,6 +21,9 @@ The Review Submission app is currently integrated in the following apps:
 
 Choosing to publish your renders will submit them as a version to Shotgun if you have this app configured.
 
+<center>
+![Main Menu](images/tk-nuke_multi-publish.png) 
+</center>
 
 # Using the App in Your Own Applications
 

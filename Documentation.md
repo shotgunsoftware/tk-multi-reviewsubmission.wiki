@@ -1,4 +1,3 @@
-
 This app creates quicktimes inside of Nuke. It is meant to be more of a sample app than a 
 production ready app, and we encourage you to fork it in order to adjust it to suit your needs!
 
@@ -16,7 +15,7 @@ inside Nuke, and uses the following example format:
 
 # Setting up this App
 
-Since the app does not have a user interface, you can only access it from the Tank API.
+Since the app does not have a user interface, you can only access it from the Core API.
 You would typically do something like this:
 
 ```python

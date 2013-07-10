@@ -6,10 +6,5 @@ questions about a particular release, don't hesitate to contact our support team
 # v0.1.2
 Initial Release to the App Store.
 
-# v0.0.1
-Initial release to the App Store.
-
-
-
 
 

@@ -32,6 +32,8 @@ Should you want to leverage this app from within your own apps or hooks here is 
 - Get the tk-multi-reviewsubmission app from the current engine.
 - If the app is available, call the *render_and_submit* method.
 
+Here's an example of what this can look like inside your code:
+
 ```python
 review_submission_app = tank.platform.current_engine().apps.get("tk-multi-reviewsubmission")
 if review_submission_app:
@@ -46,12 +48,13 @@ if review_submission_app:
     )
 ```
 
+
 The arguments are as follows:
 
-* _template_: A template that defines where the files to publish are located
-* _fields_: Fields that will be used to fill out the template
-* _first_frame_: The first frame of the image sequence to process
-* _last_frame_: The last frame of the image sequence to process
-* _sg_publishes_: A list of Shotgun Published File objects to link the version to (optional).
-* _sg_task_: A Shotgun Task object to link the version to (optional).
-* _description_: Text to add to the Version's description (optional).
+* `template`: A template that defines where the files to publish are located
+* `fields`: Fields that will be used to fill out the template
+* `first_frame`: The first frame of the image sequence to process
+* `last_frame`: The last frame of the image sequence to process
+* `sg_publishes`: A list of Shotgun Published File objects to link the version to (optional).
+* `sg_task`: A Shotgun Task object to link the version to (optional).
+* `description`: Text to add to the Version's description (optional).

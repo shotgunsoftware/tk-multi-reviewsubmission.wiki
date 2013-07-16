@@ -13,29 +13,19 @@ Here are a the current default formats for slate and burnin:
 This app does not have a user interface, but is instead meant to be called from inside other
 apps like the multi-publish app. 
 
-## App Integrations
+## How do I use this App?
 
-The Review Submission app is currently integrated in the following apps:
+Should you want to leverage this app from within your own apps or hooks here is a 
+quick rundown of the simple way to go about it.
 
-### Multi-Publish / tk-nuke engine
+- Get the `tk-multi-reviewsubmission` app from the current engine. This can be done
+  from inside a hook using the call `self.parent.engine.apps.get('tk-multi-reviewsubmission')`.
+- If the app is available, call the `render_and_submit()` method.
 
-Choosing to publish your renders will submit them as a version to Shotgun if you have this app configured.
-
-<center>
-![Main Menu](images/tk-nuke_multi-publish.png) 
-</center>
-
-## Using the App in Your Own Applications
-
-Should you want to leverage this app from within your own apps or hooks here is a quick rundown of the simple way to go about it.
-
-- Get the tk-multi-reviewsubmission app from the current engine.
-- If the app is available, call the *render_and_submit* method.
-
-Here's an example of what this can look like inside your code:
+Here's an example of what this can look like inside your hook code:
 
 ```python
-review_submission_app = tank.platform.current_engine().apps.get("tk-multi-reviewsubmission")
+review_submission_app = self.parent.engine.apps.get("tk-multi-reviewsubmission")
 if review_submission_app:
     review_submission_app.render_and_submit(
         template,
@@ -48,13 +38,12 @@ if review_submission_app:
     )
 ```
 
-
-The arguments are as follows:
+The arguments that you need to pass to `render_and_submit` are as follows:
 
 * `template`: A template that defines where the files to publish are located
 * `fields`: Fields that will be used to fill out the template
 * `first_frame`: The first frame of the image sequence to process
 * `last_frame`: The last frame of the image sequence to process
-* `sg_publishes`: A list of Shotgun Published File objects to link the version to (optional).
-* `sg_task`: A Shotgun Task object to link the version to (optional).
-* `description`: Text to add to the Version's description (optional).
+* `sg_publishes`: A list of Shotgun Published File objects to link the version to.
+* `sg_task`: A Shotgun Task link dictionary to link the version to.
+* `description`: Text to add to the Version's description.

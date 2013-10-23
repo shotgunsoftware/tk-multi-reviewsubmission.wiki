@@ -3,6 +3,12 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.1.7
+Fixed FFMPEG call for Nuke 7 in Linux
+
+*Details:*
+The FFMPEG call syntax worked in Nuke 6.3 but not 7 in Linux - thanks for the tip, Benoit Leveau!
+
 # v0.1.6
 Fixed issue when using legacy Tank Published File entities
 
@@ -22,6 +28,8 @@ Polish and Bug fixes.
 
 # v0.1.2
 Initial Release to the App Store.
+
+
 
 
 

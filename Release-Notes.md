@@ -3,6 +3,14 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.1.10
+Added new method to app that allows the colorspace of the input frames to be specified
+
+*Details:*
+
+- Previously, the colorspace was not being passed through for the rendered frames so if it was set to a non-default value, the rendered movie would be wrong.
+
+
 # v0.1.9
 Fixed issue with Quicktimes rendering black in Nuke 7 on Windows
 
@@ -34,6 +42,8 @@ Polish and Bug fixes.
 
 # v0.1.2
 Initial Release to the App Store.
+
+
 
 
 

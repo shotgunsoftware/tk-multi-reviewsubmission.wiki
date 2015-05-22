@@ -3,6 +3,14 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.1.12
+fixed bug causing an error if Nuke was in proxy mode
+
+*Details:*
+
+While the Publish app does not support publishing from Nuke in proxy mode, this app does support submitting proxy renders in case users have custom apps or workflows that need this
+
+
 # v0.1.11
 Add handling for Nuke 9 knob name change from codec to meta_codec
 
@@ -45,6 +53,8 @@ Polish and Bug fixes.
 
 # v0.1.2
 Initial Release to the App Store.
+
+
 
 
 

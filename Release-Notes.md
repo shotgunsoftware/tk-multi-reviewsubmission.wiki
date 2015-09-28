@@ -3,17 +3,6 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
-# v0.1.13
-**2015-Sep-24**
-
-Moves the Quicktime generation settings into a hook
-
-*Details:*
-
-- Allows studios to easily override the default output settings when generating movies to submit to Screening Room.
-- Updated default settings for Nuke 9+ on linux. Nuke 9 removed ffmpeg as a `file_type` and replaced it with mov64. This handles that case and sets the codec to jpeg in that case to match the behavior on Mac and Windows.
-
-
 # v0.1.12
 fixed bug causing an error if Nuke was in proxy mode
 

@@ -10,8 +10,8 @@ Moves the Quicktime generation settings into a hook
 
 *Details:*
 
--Allows studios to easily override the default output settings when generating movies to submit to Screening Room.
--Updated default settings for Nuke 9+ on linux. Nuke 9 removed ffmpeg as a  and replaced it with mov64. This handles that case and sets the codec to jpeg in that case to match the behavior on Mac and Windows.
+- Allows studios to easily override the default output settings when generating movies to submit to Screening Room.
+- Updated default settings for Nuke 9+ on linux. Nuke 9 removed ffmpeg as a `file_type` and replaced it with mov64. This handles that case and sets the codec to jpeg in that case to match the behavior on Mac and Windows.
 
 
 # v0.1.12

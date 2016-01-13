@@ -3,6 +3,16 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.2.1
+**2016-Jan-12**
+
+fix for error when using file_type specific settings in the `codec_settings` hook
+
+*Details:*
+
+Previously we were creating the node by passing in all of the settings at once which was generating errors if Nuke tried to set the knob before the file_type had been set. This change creates the node with the file_type setting, and then applies the rest of the settings from the codec_settings hook after.
+
+
 # v0.2.0
 **2015-Sep-28**
 
@@ -64,6 +74,8 @@ Polish and Bug fixes.
 
 # v0.1.2
 Initial Release to the App Store.
+
+
 
 
 

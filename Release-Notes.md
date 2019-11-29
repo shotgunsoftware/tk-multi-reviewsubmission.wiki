@@ -3,6 +3,11 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.0.0-rc1
+**2019-Nov-29**
+
+Set Shotgun Create as the submitter and add support for tk-maya and tk-photoshopcc
+
 # v0.3.2
 **2016-May-12**
 
@@ -87,6 +92,8 @@ Polish and Bug fixes.
 
 # v0.1.2
 Initial Release to the App Store.
+
+
 
 
 

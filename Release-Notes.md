@@ -3,6 +3,11 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.0.0-rc6
+**2020-Jan-22**
+
+Automatically detect the Maya playblast settings and other fixes.
+
 # v1.0.0-rc5
 **2020-Jan-13**
 
@@ -112,6 +117,8 @@ Polish and Bug fixes.
 
 # v0.1.2
 Initial Release to the App Store.
+
+
 
 
 

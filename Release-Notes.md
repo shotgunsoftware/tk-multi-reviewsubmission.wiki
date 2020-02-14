@@ -3,6 +3,11 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.0.1
+**2020-Feb-14**
+
+Add support for Maya 2016, 2017 and 2018
+
 # v1.0.0
 **2020-Jan-27**
 
@@ -122,6 +127,8 @@ Polish and Bug fixes.
 
 # v0.1.2
 Initial Release to the App Store.
+
+
 
 
 

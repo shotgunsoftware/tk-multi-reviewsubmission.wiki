@@ -1,4 +1,10 @@
-This app creates quicktimes from image sequences and submits them as Versions to Shotgun in order to facilitate review. The generated quicktimes will have slates and burnins. Things such as font, logo position, movie compression options and burnin / slate information are currently hard coded and as such you are encouraged to fork the app and adjust to your tastes.
+## How do I use this App?
+
+### As an API
+
+This app have a mode that is meant to be called from inside other apps like the multi-publish app.
+
+This mode creates quicktimes from image sequences and submits them as Versions to Shotgun in order to facilitate review. The generated quicktimes will have slates and burnins. Things such as font, logo position, movie compression options and burnin / slate information are currently hardcoded in the default hooks and as such you are encouraged to re-implement the hook function to adjust the behaviour.
 
 Here are a the current default formats for slate and burnin:
 
@@ -10,13 +16,7 @@ Here are a the current default formats for slate and burnin:
 ![Main Menu](images/quicktime_burnin.png) 
 </center>
 
-This app does not have a user interface, but is instead meant to be called from inside other
-apps like the multi-publish app. 
-
-## How do I use this App?
-
-Should you want to leverage this app from within your own apps or hooks here is a 
-quick rundown of the simple way to go about it.
+Should you want to leverage this app from within your own apps or hooks here is a quick rundown of the simple way to go about it.
 
 - Get the `tk-multi-reviewsubmission` app from the current engine. This can be done
   from inside a hook using the call `self.parent.engine.apps.get('tk-multi-reviewsubmission')`.
@@ -53,3 +53,26 @@ The arguments that you need to pass to `render_and_submit_version` are as follow
 * `thumbnail_path`: The path to a thumbnail to use for the version when the movie isn't being uploaded to Shotgun (this is set in the config)
 * `progress_cb`: A callback to report progress with.  This should be of the form: `callback(percent, message)`
 * `color_space`: The color space that the input frames are in.  In Nuke, this would be one of the enumeration values on the colorspace knob for the Write node.
+
+### As a menu item
+
+This mode adds a menu item to the Shotgun menu inside the DCC. 
+
+This mode creates a quick snapshot of the current viewport and sends it to Shotgun Create as a Version draft. Then, the user can extend the review submission inside of Shotgun Create by adding annotations, text or comparison notes.
+
+In order to add this functionality to your context, you need to:
+* Set the `display_name` field to have it in the menu item.
+* Set the `render_media_hook` field to a hook that tells how to render media in your DCC (tk-photoshopcc and tk-maya have a default implementation)
+* Set the `submitter_hook` field to `{self}/submitter_create.py`
+
+Like this:
+```
+tk-multi-reviewsubmission:
+  display_name: Send for review
+  render_media_hook: '{self}/render_media.py:{self}/{engine_name}/render_media.py'
+  submitter_hook: '{self}/submitter_create.py'
+  location: 
+    type: app_store
+    name: tk-multi-reviewsubmission
+    version: v1.0.1
+```

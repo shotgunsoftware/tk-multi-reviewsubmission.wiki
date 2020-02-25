@@ -1,7 +1,11 @@
-Welcome to the release notes for this App. Below you will find an overview of all the 
-changes we did for each release. We try to be as detailed as possible and include all 
-bugs we have fixed, features we have added and things that may have changed. If you have
-questions about a particular release, don't hesitate to contact our support team!
+Welcome to the release notes for this App. Below you will find an overview of all the changes we did for each release. We try to be as detailed as possible and include all bugs we have fixed, features we have added and things that may have changed. If you have questions about a particular release, don't hesitate to contact our support team!
+
+# v1.0.2
+**2020-Feb-25**
+
+Fix movie nuke movie render.
+
+The app should use the fields as-is to find the input path and only inject the resolution from the app setting to the template that builds the output movie.
 
 # v1.0.1
 **2020-Feb-14**

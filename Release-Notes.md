@@ -3,7 +3,7 @@ Welcome to the release notes for this App. Below you will find an overview of al
 # v1.1.1
 **2020-Apr-21**
 
-Required core version now v0.19.1.
+Required core version now v0.19.5.
 
 # v1.1.0
 **2020-Apr-21**
